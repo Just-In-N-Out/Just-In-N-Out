@@ -1,56 +1,81 @@
 <h1 align="center">Justin Issa</h1>
-<h3 align="center">Software Engineer | AppSec & DevSecOps Engineer</h3>
+<h3 align="center">Software Engineer | Data Pipelines, Full-Stack & Security</h3>
+
+<p align="center">
+  <a href="https://justinissa.dev">justinissa.dev</a> ·
+  <a href="https://linkedin.com/in/justin-issa-73417425a">LinkedIn</a> ·
+  <a href="mailto:issajustin04@gmail.com">issajustin04@gmail.com</a>
+</p>
 
 ---
 
 ## About Me
 
-I'm a software engineer who thinks like a security engineer. I build production systems — backends, async pipelines, mobile apps — and design them with secure architecture from day one rather than bolting it on later.
+I'm a software engineer who builds data pipelines, scrapers and full-stack apps, and designs them with security in mind from day one.
 
-Graduating from Arizona State University in May 2026 and starting my Master's in Cybersecurity at Georgia Tech (Information Security track) in Fall 2026. My focus:
+B.S. in Software Engineering from Arizona State University (GPA 3.89, May 2026). Now pursuing an M.S. in Cybersecurity at Georgia Tech, Information Security track (Fall 2026 – May 2028). My focus:
 
-- **Application security** — threat modeling, secure-by-default architecture, AI/LLM hardening
-- **DevSecOps** — embedding SAST, SCA, secret scanning, and SARIF-driven merge gates into CI/CD
-- **Full-stack engineering** — APIs, async pipelines, offline-first mobile, data-layer security
+- **Data pipelines and scraping**: rate-limited integrations, scheduled jobs, normalized PostgreSQL catalogs
+- **Full-stack engineering**: TypeScript, React, Supabase/PostgreSQL, Python APIs
+- **Security**: Row-Level Security, CI security gates, AI/LLM hardening
+- **AI-assisted delivery**: multi-agent workflows on Claude Code, with tests and human review on every merge
 
 ---
 
 ## Experience
 
-### Software Engineering Intern @ [LinkClicks](https://linkclicks.io) — [3dsearch.org](https://3dsearch.org/)
-`Python` `Django` `React` `PostgreSQL` `GitHub Actions`
+### Software Engineer Intern @ Leorna
+`PostgreSQL` `ClickHouse` `Go` `Claude Code`
+> Aug 2026 – Dec 2026 · Remote
 
-> Aug 2025 – May 2026 · Remote · contributor on a multi-developer team
+- Delivered 33 stories through 39 merged PRs in an existing codebase, each reviewed by a teammate, by directing my Agentic Delivery Pipeline on Claude Code
+- Built a usage-data pipeline: an ingest endpoint that validates before any write, a ClickHouse table, and an admin report (38 tests)
+- Authored 11 of 35 PostgreSQL migrations with tested rollbacks, and built 16 internal admin pages
 
-- Built a **3-layer prompt-injection defense** modeled on OWASP LLM01 (sanitization, label wrapping, output validation), blocking credential leakage, SQL fragments, and script tags across the integrated AI features
-- Implemented a **Trivy-based GitHub Actions DevSecOps pipeline** gated on HIGH/CRITICAL findings — caught 3 real CVEs pre-merge over the project's lifetime
-- Engineered a **token-bucket rate limiter** (sync/async, exponential backoff, Retry-After honoring) shielding 5 third-party scraper integrations from API bans; covered by 8 pytest cases
+### Web Developer Infrastructure Intern @ GRO
+`Headless Chrome` `Web Scraping` `Parallel Processing`
+> Aug 2026 – Dec 2026 · Remote
+
+- Built an importer that scrapes existing WordPress sites in headless Chrome and rebuilds them as editable pages; used to build 5 websites in 2 weeks
+- Cut scrape time per page from 33–35 to 3.4–3.7 minutes (about 9x) by running 4 Chrome instances in parallel, and stopped duplicate uploads with SHA-256 marks checked 50 at a time
+- Tested changes before release with 4,218 unit tests at 0 failing and 628 real-browser tests
+
+### Information Security Intern @ Exquitech Group
+> May 2026 – Jul 2026 · Dubai, UAE (Remote)
+
+- Authored gap-assessment reports for Data Classification & DLP and Saudi PDPL, covering 105 controls
+- Created an Integrated Control Framework of 49 controls across 5 domains, and a Target Operating Model with a RACI matrix across 3 workstreams
+
+### Software Engineering Intern @ [LinkClicks](https://linkclicks.io) ([3dsearch.org](https://3dsearch.org/))
+`Python` `Django` `Celery` `React` `PostgreSQL` `GitHub Actions`
+> Aug 2025 – May 2026 · Remote
+
+- Built data pipelines for a search platform that aggregates 3D-model listings from 5 platforms into a normalized 10-table PostgreSQL catalog, with a Python API and React front end
+- Built the MyMiniFactory integration end to end (rate-limited client, metadata extraction, persistence, tests) and the original scheduled-job setup in Celery
+- Engineered a thread-safe token-bucket rate limiter with backoff and Retry-After handling that keeps 5 scraper integrations from being banned; 8 pytest cases
+- Automated cleanup of scraped listing text with an LLM batch job that keeps the original untouched and validates every output, and set up the repo's first CI with a migration-drift gate
 
 ---
 
 ## Featured Projects
 
-### [LLM Vulnerability Scanner](https://github.com/Just-In-N-Out/LLM-Vulnerability-Scanner) — AI/LLM Scanner + DevSecOps Pipeline
-`Python` `asyncio` `GitHub Actions` `SARIF` `Pydantic` `OWASP LLM Top 10`
+### [MinimaLog](https://github.com/Just-In-N-Out/MinimaLog): Workout Tracking App
+`TypeScript` `React` `Supabase` `PostgreSQL` · [minimalog.fit](https://minimalog.fit)
 
-- **Deterministic rule engine** (18 rules across 4 OWASP LLM Top 10 categories) that replaced an LLM-as-judge evaluator — flagging credential leakage, prompt-injection persona hijacks, and XSS/SQLi/shell payloads in model output; backed by 103 passing tests
-- **Canary-token defense** that injects a per-scan secret into the target's system prompt and detects verbatim exfiltration for a high-precision prompt-leak signal, tuned to ignore legitimate refusals
-- **Async (asyncio/httpx) attack client** for Gemini, OpenAI, and Ollama, packaged into a reusable GitHub Actions matrix (Bandit, Semgrep, pip-audit) emitting SARIF 2.1.0 to the GitHub Security tab behind a merge-blocking severity gate
+- React/TypeScript app on Supabase (Postgres, Auth, Storage, Edge Functions) with Row-Level Security across 20+ tables and GIN/trigram indexes for text search
+- Offline-first sync engine that queues changes and reconciles with Postgres on reconnect, resolving temporary client IDs to server IDs; fixed a race that wrote stale IDs back into the cache
 
-### [MinimaLog](https://github.com/Just-In-N-Out/MinimaLog) — iOS Workout Tracking App
-`TypeScript` `React` `Capacitor` `Supabase` `PostgreSQL` — [minimalog.fit](https://minimalog.fit)
+### [LLM Vulnerability Scanner](https://github.com/Just-In-N-Out/LLM-Vulnerability-Scanner): AI/LLM Security Scanner
+`Python` `asyncio` `GitHub Actions` `SARIF` `OWASP LLM Top 10`
 
-- **Offline-first sync engine** queuing mutations in an encrypted IndexedDB store and reconciling with Supabase/Postgres on reconnect — sequencing dependent operations and resolving temporary client IDs to server UUIDs
-- **Database-layer authorization** across 20+ PostgreSQL tables with Row-Level Security to eliminate IDOR risk; hardened the data layer by revoking client-role EXECUTE on privileged RPCs and pinning function `search_path`
-- **Client-side encryption** (WebCrypto AES-256-GCM, PBKDF2-derived keys at 100k iterations) protecting cached auth tokens at rest with an iOS WebView fallback, plus HMAC-SHA256-verified third-party webhooks
-- **OAuth 2.0 PKCE** with an exact-match redirect/scheme allowlist blocking open-redirect attacks on native deep-link callbacks
+- Deterministic rule engine (18 rules across 4 OWASP LLM Top 10 categories) flagging credential leakage, prompt-injection hijacks and XSS/SQLi/shell payloads in model output; 103 passing tests
+- Async attack client for Gemini, OpenAI and Ollama, packaged as a GitHub Actions workflow that reports SARIF to the GitHub Security tab behind a merge-blocking gate
 
-### [DevSecOps Pipeline](https://github.com/Just-In-N-Out/devsecops-pipeline) — Reusable CI Security Pipeline
+### [DevSecOps Pipeline](https://github.com/Just-In-N-Out/devsecops-pipeline): Reusable CI Security Pipeline
 `GitHub Actions` `Bash` `SARIF`
 
-- **Reusable GitHub Actions pipeline** fanning out to 6 parallel scan stages (secrets, SAST, dependency CVEs, IaC, container, SBOM) across 5 scanners, all normalized to SARIF in the GitHub Security tab
-- **Bash severity gate** enforcing merge-blocking thresholds with a fingerprint baseline-diff (excludes line numbers, so findings survive rebases) — legacy repos onboard without blocking on inherited findings; unscored Gitleaks secret leaks reclassified as critical
-- Language auto-detection (Python/Node/Go/Java), 6 configurable inputs, dependency-free HTML report; 5 semver releases plus a self-test running the pipeline against its own codebase
+- Reusable GitHub Actions pipeline with 6 parallel scan stages (secrets, SAST, dependency CVEs, IaC, container, SBOM) across 5 scanners, all reported to the GitHub Security tab
+- Severity gate with a baseline diff so older repos can onboard without being blocked by existing findings; 5 releases
 
 ---
 
@@ -60,21 +85,12 @@ Graduating from Arizona State University in May 2026 and starting my Master's in
 
 **Languages & Frameworks**
 
-<img src="https://skillicons.dev/icons?i=python,ts,js,react,nodejs,django,postgres,redis" />
+<img src="https://skillicons.dev/icons?i=ts,js,python,go,react,nodejs,django,postgres,supabase" />
 
-**Cloud & DevOps**
+**Tools & DevOps**
 
-<img src="https://skillicons.dev/icons?i=docker,aws,linux,bash,nginx,githubactions,vercel" />
+<img src="https://skillicons.dev/icons?i=git,github,githubactions,docker,linux,bash" />
 
-</div>
-
-<div align="center">
-  <img src="https://img.shields.io/badge/Burp_Suite-FF6633?style=for-the-badge&logo=burp-suite&logoColor=white" />
-  <img src="https://img.shields.io/badge/Trivy-1904DA?style=for-the-badge&logo=trivy&logoColor=white" />
-  <img src="https://img.shields.io/badge/Semgrep-1B2B34?style=for-the-badge&logo=semgrep&logoColor=white" />
-  <img src="https://img.shields.io/badge/Bandit-FFD400?style=for-the-badge&logoColor=black" />
-  <img src="https://img.shields.io/badge/SARIF-1F2328?style=for-the-badge&logoColor=white" />
-  <img src="https://img.shields.io/badge/OWASP-000000?style=for-the-badge&logo=owasp&logoColor=white" />
 </div>
 
 ---
